@@ -1,0 +1,8 @@
+import { useContext, createContext } from "react";
+
+export const TodoContext = createContext({
+      content : "add data",
+      add : ()=>{},
+      delete: ()=>{},
+      edit
+})
