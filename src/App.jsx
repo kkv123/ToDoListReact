@@ -75,7 +75,7 @@ function App() {
   return (
     <>
       <div className="flex justify-center items-center flex-col">
-        <div className="w-[30vw] h-[40vh] bg-red-300 flex items-center flex-col gap-3 border-2 border-black rounded-xl shadow-lg p-4">
+        <div className="w-[30vw] bg-red-300 flex items-center flex-col gap-3 border-2 border-black rounded-xl shadow-lg p-4">
 
           {/* Title */}
           <label className="font-bold text-black text-xl mb-2">To Do List</label>
@@ -99,7 +99,7 @@ function App() {
           </div>
 
           {/* Todo Items */}
-          <div className="flex justify-center items-center flex-col gap-2 mt-3">
+          <div className="flex justify-center items-center flex-col gap-2 mt-3 pt-7 max-h-[45vh] overflow-y-auto ">
             {todoArray.map((item) => (
               <div key={item.id} className="flex items-center gap-2">
                 <input
