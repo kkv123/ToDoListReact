@@ -52,13 +52,24 @@ function App() {
   }
 
  const editTodo = (id) => {
+  let cnt=0;
+  todoArray.forEach(todo => {
+    if (todo.isEdit) {
+      cnt++;
+    }
+  });
   setTodoArray(prevArray => {
     const updatedArray = prevArray.map(todo => {
       if (todo.id === id) {
         if (!todo.isEdit) {
           // Enter edit mode
-          setEditedData(todo.data);
-          return { ...todo, isEdit: true, buttonText: "Save" };
+          if(cnt<1){
+               setEditedData(todo.data);
+               return { ...todo, isEdit: true, buttonText: "Save" };
+          }else{
+            alert("Finish the current edit before editing another item.");
+          }
+         
         } else {
           // Exit edit mode and save changes
           return { ...todo, isEdit: false, buttonText: "Edit", data: editedData };
